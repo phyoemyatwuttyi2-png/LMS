@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Staff Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="dashboard-page page active">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="mini-logo">SM</div>
+        <div><strong>Staff Management System</strong><span>SM Portal</span></div>
+      </div>
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        <a class="nav-item" href="dashboard.html">Dashboard</a>
+        <a class="nav-item" href="leave.html">Leave</a>
+        <a class="nav-item" href="reports.html">Reports</a>
+        <a class="nav-item" href="notifications.html">Notifications <span class="badge" data-notification-count>0</span></a>
+        <a class="nav-item" href="profile.html">Profile</a>
+        <a class="nav-item" href="overtime.html">Overtime</a>
+        <a class="nav-item" href="attendance.html">Attendance</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle sidebar">Menu</button>
+        <div><h2>Dashboard</h2><p>Staff workspace</p></div>
+          <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light mode">Mode</button>
+          <a class="notification-btn" href="notifications.html" aria-label="Notifications">Bell <span class="badge" data-notification-count>0</span></a>
+          <a class="ghost-btn" href="index.html">Back</a>
+          <a class="ghost-btn" href="index.html">Logout</a>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="profile-summary">
+          <div class="avatar">AM</div>
+          <div>
+            <p class="eyebrow">User Profile Summary</p>
+            <h3>Alex Morgan</h3>
+            <p>HR Executive - Staff</p>
+            <span class="status-pill">Checked in today</span>
+          </div>
+        </article>
+        <article class="notification-center">
+          <div class="section-head">
+            <div><p class="eyebrow">Notification Center</p><h3>Latest updates</h3></div>
+            <span class="badge" data-notification-count>0</span>
+          </div>
+          <ul>
+            <li>Medical leave approved by Manager</li>
+            <li>Weekly report due tomorrow</li>
+            <li>Overtime request pending review</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="stats-grid" aria-label="Dashboard statistics">
+        <article class="stat-card"><span>Total Leave Taken</span><strong>9</strong><small>days this year</small></article>
+        <article class="stat-card"><span>Remaining Leave Balance</span><strong>15</strong><small>days available</small></article>
+        <article class="stat-card"><span>Reports Submitted</span><strong>42</strong><small>across all periods</small></article>
+        <article class="stat-card"><span>Pending Requests</span><strong>4</strong><small>awaiting approval</small></article>
+        <article class="stat-card"><span>Overtime Hours</span><strong>18.5</strong><small>approved this month</small></article>
+      </section>
+
+      <section class="quick-access">
+        <div class="section-head"><div><p class="eyebrow">Quick Access Cards</p><h3>Common actions</h3></div></div>
+        <div class="quick-grid">
+          <a href="leave.html">Apply Leave</a>
+          <a href="reports.html">Submit Report</a>
+          <a href="attendance.html">Check In</a>
+          <a href="overtime.html">Overtime</a>
+        </div>
+      </section>
+
+      <section class="content-panel active">
+        <div class="section-head"><div><p class="eyebrow">Interactive Charts</p><h3>Workforce activity</h3></div></div>
+        <div class="chart-layout">
+          <div class="bar-chart" aria-label="Monthly work statistics">
+            <div style="--height:72%"><span></span><label>Leave</label></div>
+            <div style="--height:48%"><span></span><label>Reports</label></div>
+            <div style="--height:64%"><span></span><label>Attendance</label></div>
+            <div style="--height:38%"><span></span><label>Overtime</label></div>
+            <div style="--height:82%"><span></span><label>Tasks</label></div>
+          </div>
+          <div class="donut-card">
+            <div class="donut"></div>
+            <div>
+              <h4>Role Distribution</h4>
+              <p><span class="dot admin"></span> Admin 10%</p>
+              <p><span class="dot manager"></span> Manager 24%</p>
+              <p><span class="dot staff"></span> Staff 66%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

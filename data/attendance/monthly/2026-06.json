@@ -1,0 +1,45 @@
+{
+  "month": "2026-06",
+  "generatedAt": "2026-07-10T10:45:57.828Z",
+  "sourceRows": 3,
+  "employeeSummaries": [
+    {
+      "employeeId": "EMP-1001",
+      "name": "kyaw Swar",
+      "department": "",
+      "month": "2026-06",
+      "daysRecorded": 1,
+      "presentDays": 1,
+      "absentDays": 0,
+      "lateCount": 1,
+      "totalLateMinutes": 30,
+      "totalOtHours": 0,
+      "totalWorkHours": 0,
+      "holidayDays": 0,
+      "weekendDays": 0
+    },
+    {
+      "employeeId": "EMP-0007",
+      "name": "Mg Mg",
+      "department": "BD",
+      "month": "2026-06",
+      "daysRecorded": 1,
+      "presentDays": 1,
+      "absentDays": 0,
+      "lateCount": 0,
+      "totalLateMinutes": 0,
+      "totalOtHours": 0,
+      "totalWorkHours": 9,
+      "holidayDays": 0,
+      "weekendDays": 0
+    }
+  ],
+  "totals": {
+    "employees": 2,
+    "records": 3,
+    "totalWorkHours": 9,
+    "totalOtHours": 0,
+    "totalAbsentDays": 0,
+    "totalLateMinutes": 30
+  }
+}

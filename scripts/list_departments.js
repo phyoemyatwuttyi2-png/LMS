@@ -1,0 +1,10 @@
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+
+async function main() {
+  const depts = await prisma.department.findMany();
+  console.log(JSON.stringify(depts, null, 2));
+  await prisma.$disconnect();
+}
+
+main().catch((e)=>{ console.error(e); process.exit(1); });

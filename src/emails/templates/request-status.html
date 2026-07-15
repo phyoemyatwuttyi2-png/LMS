@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request {{status}}</title>
+  <style>
+    body {font-family: 'Inter', Arial, sans-serif; background: #f5f7fa; color: #333; margin:0;padding:20px;}
+    .container {max-width:600px;margin:auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+    h2 {color:#2c3e50;}
+    .status {font-weight:bold;color:#e74c3c;}
+    .footer {margin-top:30px;font-size:0.85em;color:#777;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>{{type}} Request {{status}}</h2>
+    <p>Dear {{staffName}},</p>
+    <p>Your {{type}} request (ID: {{requestId}}) has been <span class="status">{{status}}</span> by {{managerName}}.</p>
+    {{#if comment}}
+    <p>Comment from manager: {{comment}}</p>
+    {{/if}}
+    <p>Please check the LMS portal for more details.</p>
+    <p class="footer">This is an automated notification.</p>
+  </div>
+</body>
+</html>

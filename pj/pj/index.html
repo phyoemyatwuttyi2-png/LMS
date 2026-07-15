@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="loginPage" class="auth-page page active">
+      <div class="auth-visual">
+        <div class="brand-mark" aria-label="Company logo">
+          <span>SM</span>
+        </div>
+        <h1>Staff Management System</h1>
+        <p>Manage attendance, leave, reports, profiles, and overtime from one professional workspace.</p>
+        <div class="visual-grid" aria-hidden="true">
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+
+      <form class="auth-card" id="loginForm" novalidate>
+        <div class="logo-row">
+          <div class="mini-logo">SM</div>
+          <span>Staff Management System</span>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to continue to your dashboard.</p>
+
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="loginEmail" name="email" placeholder="name@company.com" required>
+          <small class="error"></small>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+          <small class="error"></small>
+        </label>
+
+        <div class="form-row">
+          <label class="check-field">
+            <input type="checkbox" id="rememberMe">
+            <span>Remember Me</span>
+          </label>
+          <a href="#" class="link">Forgot Password?</a>
+        </div>
+
+        <button class="primary-btn" type="submit">Login</button>
+
+        <div class="switch-auth">
+          <span>Don't have an account?</span>
+          <a class="text-btn" href="register.html">Register Now</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

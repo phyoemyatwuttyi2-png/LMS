@@ -1,132 +1,174 @@
-// src/app/actions/leaveActions.ts
+"use server";
 
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import * as fs from "fs/promises";
+import * as path from "path";
 import { getServerSession } from "next-auth";
-import { PrismaClient, RequestStatus, LeaveType } from "@prisma/client";
-import { calculateBusinessDays } from "@/src/lib/leaveUtils";
+import { authOptions } from "@/lib/auth-options";
+import { prisma } from "@/lib/prisma";
+import { calculateAvailablePaidLeaveDays, calculateBusinessDays, ensureUnpaidLeaveWithinMonthlyLimit, getDeductionLeaveType } from "@/lib/leaveUtils";
+import type { LeaveTypeCode } from "@/lib/enums";
+import sendEmail from "@/lib/mailer";
+import { getDepartmentHeadIdForUser } from "@/lib/departmentHelpers";
+import { getLeaveTypeDisplayName } from "@/lib/leaveEntitlements";
+import { getLeaveRequestDateValidationError, getLeaveRequestOverlapError } from "@/lib/leaveValidation";
 
-// Singleton Prisma client (same pattern as in utils)
-let prisma: PrismaClient;
-if (process.env.NODE_ENV === "production") {
-  prisma = new PrismaClient();
-} else {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const globalAny: any = global;
-  if (!globalAny.__prisma) {
-    globalAny.__prisma = new PrismaClient();
-  }
-  prisma = globalAny.__prisma;
-}
+const RequestStatus = {
+  PENDING: "PENDING",
+  APPROVED: "APPROVED",
+  REJECTED: "REJECTED",
+} as const;
 
-/**
- * Next.js Server Action – submitLeaveRequest
- *
- * Expects a FormData object with the following fields:
- *   - leaveType ("CASUAL"|"MEDICAL"|"EARNED")
- *   - startDate (ISO string)
- *   - endDate   (ISO string)
- *   - isHalfDay ("true"|"false")
- *   - reason    (optional string)
- */
+const MAX_LEAVE_LIMITS: Record<LeaveTypeCode, number | null> = {
+  CASUAL: null,
+  MEDICAL: 30,
+  UNPAID_MEDICAL: null,
+  ANNUAL: null,
+  MATERNITY: 56,
+  EMERGENCY: 5,
+  MARRIAGE: 3,
+  EXAMINATION: 5,
+  SOCIAL: 3,
+  BEREAVEMENT: 3,
+  SOCIAL_BEREAVEMENT: 3,
+  REPLACEMENT: null,
+};
+
 export async function submitLeaveRequest(formData: FormData) {
-  "use server";
-
-  // 1️⃣ Authenticate user
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.email) {
-    throw new Error("Unauthenticated");
-  }
+  const session = (await getServerSession(authOptions as any)) as any;
+  if (!session?.user?.email) throw new Error("Unauthenticated");
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email as string },
+    where: { email: session.user.email },
   });
   if (!user) throw new Error("User not found");
 
-  // 2️⃣ Parse and validate input
-  const leaveType = formData.get("leaveType") as LeaveType;
-  const startDateStr = formData.get("startDate") as string;
-  const endDateStr = formData.get("endDate") as string;
+  // Load the user's department so we can determine the manager (head)
+  const dept = user.departmentId
+    ? await prisma.department.findUnique({ where: { id: user.departmentId } })
+    : null;
+
+  const leaveType = formData.get("leaveType") as LeaveTypeCode;
+  const startDate = new Date(formData.get("startDate") as string);
+  const endDate = new Date(formData.get("endDate") as string);
   const isHalfDay = formData.get("isHalfDay") === "true";
   const reason = (formData.get("reason") as string) ?? "";
 
-  const startDate = new Date(startDateStr);
-  const endDate = new Date(endDateStr);
-  const now = new Date();
-  now.setHours(0, 0, 0, 0); // compare only date part
-
-  if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-    throw new Error("Invalid date format");
-  }
-  if (startDate < now) {
-    throw new Error("Start date cannot be in the past");
-  }
-  if (endDate < startDate) {
-    throw new Error("End date must be on or after start date");
-  }
-
-  // 3️⃣ Overlap check (PENDING or APPROVED requests overlap)
-  const overlapping = await prisma.leaveRequest.findFirst({
-    where: {
-      userId: user.id,
-      status: { in: [RequestStatus.PENDING, RequestStatus.APPROVED] },
-      AND: [
-        { startDate: { lte: endDate } },
-        { endDate: { gte: startDate } },
-      ],
-    },
+  const dateValidationError = getLeaveRequestDateValidationError({
+    startDate,
+    endDate,
+    referenceDate: new Date(),
   });
-  if (overlapping) {
-    throw new Error("You already have a pending/approved request that overlaps this period.");
-  }
+  if (dateValidationError) throw new Error(dateValidationError);
 
-  // 4️⃣ Calculate business days using utility
+  const overlapError = await getLeaveRequestOverlapError(user.id, startDate, endDate);
+  if (overlapError) throw new Error(overlapError);
+
   const totalDays = await calculateBusinessDays(startDate, endDate, isHalfDay);
 
-  // 5️⃣ Balance verification
+  const balanceLeaveType = getDeductionLeaveType(leaveType);
   const balance = await prisma.leaveBalance.findUnique({
-    where: {
-      userId_leaveType: {
-        userId: user.id,
-        leaveType: leaveType,
-      },
-    },
+    where: { userId_leaveType: { userId: user.id, leaveType: balanceLeaveType } },
   });
-  if (!balance) {
-    throw new Error(`Leave balance for ${leaveType} not configured.`);
-  }
-  if (balance.remainingDays < totalDays) {
-    throw new Error("Insufficient leave balance.");
-  }
 
-  // 6️⃣ Transaction – create request and optionally decrement balance atomically
-  await prisma.$transaction(async (tx) => {
-    await tx.leaveRequest.create({
-      data: {
+  const remaining = balance?.remainingDays ?? 0;
+  const paidDays = ["ANNUAL", "CASUAL", "EMERGENCY"].includes(leaveType)
+    ? await calculateAvailablePaidLeaveDays({
         userId: user.id,
-        leaveType: leaveType,
+        leaveType,
+        joinDate: user.joinDate ? new Date(user.joinDate) : null,
         startDate,
         endDate,
         isHalfDay,
-        status: RequestStatus.PENDING,
-        reason,
-        managerNotes: "",
-      },
+        balanceRemaining: remaining,
+      })
+    : Math.min(totalDays, remaining);
+  const unpaidDays = Math.max(0, totalDays - paidDays);
+
+  if (leaveType === "UNPAID_MEDICAL") {
+    const unpaidLimitError = await ensureUnpaidLeaveWithinMonthlyLimit(user.id, startDate, endDate, 30);
+    if (unpaidLimitError) throw new Error(unpaidLimitError);
+  } else if (unpaidDays > 30) {
+    throw new Error("Unpaid leave cannot exceed 30 days in a calendar month.");
+  }
+
+  if (leaveType !== "UNPAID_MEDICAL" && !["ANNUAL", "CASUAL", "EMERGENCY"].includes(leaveType) && remaining < totalDays) {
+    throw new Error("Insufficient leave balance.");
+  }
+
+  const maxLimit = MAX_LEAVE_LIMITS[leaveType];
+  if (maxLimit !== null && totalDays > maxLimit) {
+    throw new Error(`Maximum allowed days for ${leaveType} leave is ${maxLimit}.`);
+  }
+
+  let medicalDocument: string | null = null;
+  if (leaveType === "MEDICAL") {
+    const file = formData.get("medicalCertificate") as File | null;
+    if (!file || !(file instanceof File) || file.size === 0) {
+      throw new Error("Medical leave requests require a certificate file.");
+    }
+    const uploadDir = path.join(process.cwd(), "public", "uploads", "medical-certificates");
+    await fs.mkdir(uploadDir, { recursive: true });
+    const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+    const filePath = path.join(uploadDir, filename);
+    await fs.writeFile(filePath, Buffer.from(await file.arrayBuffer()));
+    medicalDocument = `/uploads/medical-certificates/${filename}`;
+  }
+
+  await prisma.$transaction(async (tx) => {
+    const managerId = await getDepartmentHeadIdForUser({
+      departmentId: user.departmentId,
+      departmentName: user.departmentName,
+      userId: user.id,
     });
 
-    // Update balance (reduce remainingDays, increase usedDays)
-    await tx.leaveBalance.update({
-      where: {
-        userId_leaveType: {
+    const requestsToCreate: Array<{ leaveType: LeaveTypeCode; totalDays: number; isUnpaid?: boolean }> = [];
+    if (paidDays > 0) {
+      requestsToCreate.push({ leaveType, totalDays: paidDays, isUnpaid: false });
+    }
+    if (unpaidDays > 0) {
+      requestsToCreate.push({ leaveType: "UNPAID_MEDICAL", totalDays: unpaidDays, isUnpaid: true });
+    }
+
+    for (const requestPayload of requestsToCreate) {
+      await tx.leaveRequest.create({
+        data: {
           userId: user.id,
-          leaveType: leaveType,
+          leaveType: requestPayload.leaveType,
+          startDate,
+          endDate,
+          totalDays: requestPayload.totalDays,
+          isHalfDay,
+          status: RequestStatus.PENDING,
+          managerId,
+          reason,
+          medicalDocument,
+          isUnpaid: requestPayload.isUnpaid ?? false,
         },
-      },
+      });
+    }
+
+    await tx.notification.create({
       data: {
-        usedDays: { increment: totalDays },
-        remainingDays: { decrement: totalDays },
+        userId: user.id,
+        title: "Leave request submitted",
+        message: `Your ${getLeaveTypeDisplayName(leaveType)} leave request is pending approval.`,
       },
     });
+    // Send email to the department manager only.
+    try {
+      if (!managerId) {
+        throw new Error("Unable to locate your department manager. Please contact HR.");
+      }
+      const manager = await prisma.user.findUnique({ where: { id: managerId } });
+      if (manager?.email) {
+        await sendEmail({
+          to: manager.email,
+          subject: `Leave request from ${user.name}`,
+          text: `${user.name} submitted a ${getLeaveTypeDisplayName(leaveType)} leave request (${totalDays} day(s)) starting ${startDate.toDateString()}.`,
+        });
+      }
+    } catch {
+      /* best-effort */
+    }
   });
-
-  return { success: true, message: "Leave request submitted successfully" };
 }

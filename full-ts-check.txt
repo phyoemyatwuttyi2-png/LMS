@@ -1,0 +1,29 @@
+src/app/api/leave/my-balances/route.ts(11,19): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/leave/my-balances/route.ts(13,84): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/my/route.ts(9,19): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/my/route.ts(15,28): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/my/route.ts(17,73): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(11,19): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(33,35): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(40,32): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(44,73): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(68,71): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(69,71): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(70,38): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(78,146): error TS2339: Property 'user' does not exist on type '{}'.
+src/app/api/resignations/submit/route.ts(84,52): error TS2339: Property 'stack' does not exist on type '{}'.
+src/app/hr-admin/layout.tsx(13,62): error TS2339: Property 'stack' does not exist on type '{}'.
+src/app/hr-admin/layout.tsx(19,31): error TS2339: Property 'message' does not exist on type '{}'.
+src/app/hr-admin/leave-history/page.tsx(133,28): error TS2304: Cannot find name 'baseSalaryFallback'.
+src/components/hr-admin/ResignRequestTable.tsx(4,32): error TS1149: File name 'C:/Users/Windows/Downloads/Telegram Desktop/LMS-Final (2)/LMS-Final/LMS-Final/LMS-Skylark-1/LMS-Skylark-1/src/components/hr-admin/resignationactions.tsx' differs from already included file name 'C:/Users/Windows/Downloads/Telegram Desktop/LMS-Final (2)/LMS-Final/LMS-Final/LMS-Skylark-1/LMS-Skylark-1/src/components/hr-admin/ResignationActions.tsx' only in casing.
+  The file is in the program because:
+    Imported via "@/components/hr-admin/ResignationActions" from file 'C:/Users/Windows/Downloads/Telegram Desktop/LMS-Final (2)/LMS-Final/LMS-Final/LMS-Skylark-1/LMS-Skylark-1/src/app/hr-admin/requests/page.tsx'
+    Imported via "@/components/hr-admin/ResignationActions" from file 'C:/Users/Windows/Downloads/Telegram Desktop/LMS-Final (2)/LMS-Final/LMS-Final/LMS-Skylark-1/LMS-Skylark-1/src/components/hr-admin/ResignationSection.tsx'
+    Imported via './resignationactions' from file 'C:/Users/Windows/Downloads/Telegram Desktop/LMS-Final (2)/LMS-Final/LMS-Final/LMS-Skylark-1/LMS-Skylark-1/src/components/hr-admin/ResignRequestTable.tsx'
+    Matched by include pattern '**/*.tsx' in 'tsconfig.json'
+src/components/hr-admin/ResignRequestTable.tsx(8,33): error TS2339: Property 'user' does not exist on type '{}'.
+src/components/hr-admin/ResignRequestTable.tsx(8,50): error TS2339: Property 'user' does not exist on type '{}'.
+src/components/hr-admin/ResignRequestTable.tsx(8,86): error TS2339: Property 'user' does not exist on type '{}'.
+src/components/hr-admin/ResignRequestTable.tsx(21,55): error TS2339: Property 'stack' does not exist on type '{}'.
+src/components/hr-admin/ResignRequestTable.tsx(25,27): error TS2339: Property 'message' does not exist on type '{}'.
+

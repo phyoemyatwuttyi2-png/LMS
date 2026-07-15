@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Staff Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="dashboard-page page active">
+    <aside class="sidebar"><div class="sidebar-brand"><div class="mini-logo">SM</div><div><strong>Staff Management System</strong><span>SM Portal</span></div></div><nav class="side-nav"><a class="nav-item" href="dashboard.html">Dashboard</a><a class="nav-item" href="leave.html">Leave</a><a class="nav-item" href="reports.html">Reports</a><a class="nav-item" href="notifications.html">Notifications <span class="badge" data-notification-count>0</span></a><a class="nav-item active" href="profile.html" aria-current="page">Profile</a><a class="nav-item" href="overtime.html">Overtime</a><a class="nav-item" href="attendance.html">Attendance</a></nav></aside>
+    <main class="dashboard-main">
+      <header class="topbar"><button class="icon-btn menu-toggle" id="menuToggle">Menu</button><div><h2>Profile</h2><p>Staff workspace</p></div><div class="top-actions"><button class="icon-btn" id="themeToggle">Mode</button><a class="ghost-btn" href="dashboard.html">Back</a><a class="ghost-btn" href="index.html">Logout</a></div></header>
+      <section class="content-panel active">
+        <div class="profile-panel">
+          <div class="profile-photo">AM</div>
+          <div class="profile-details">
+            <h3>Staff Profile</h3>
+            <dl>
+              <div><dt>Staff ID</dt><dd>STF-2048</dd></div>
+              <div><dt>Name</dt><dd>Alex Morgan</dd></div>
+              <div><dt>Email</dt><dd>alex@company.com</dd></div>
+              <div><dt>Phone Number</dt><dd>+1 555 012 3456</dd></div>
+              <div><dt>Department</dt><dd>Human Resources</dd></div>
+              <div><dt>Position</dt><dd>HR Executive</dd></div>
+              <div><dt>Joining Date</dt><dd>March 18, 2024</dd></div>
+            </dl>
+            <div class="button-row">
+              <button class="primary-btn small" data-modal-target="profileModal">Edit Profile</button>
+              <button class="ghost-btn" data-photo-upload type="button">Upload Photo</button>
+              <input class="visually-hidden" id="photoInput" type="file" accept="image/*">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <form class="modal-card" id="profileEditForm" novalidate>
+      <div class="form-title-row"><h3>Edit Profile</h3><button class="icon-btn modal-close" type="button" aria-label="Close">Close</button></div>
+      <div class="form-grid">
+        <label class="field"><span>Name</span><input type="text" name="Name" required><small class="error"></small></label>
+        <label class="field"><span>Email</span><input type="email" name="Email" required><small class="error"></small></label>
+        <label class="field"><span>Phone Number</span><input type="tel" name="Phone Number" required><small class="error"></small></label>
+        <label class="field"><span>Department</span><input type="text" name="Department" required><small class="error"></small></label>
+        <label class="field"><span>Position</span><input type="text" name="Position" required><small class="error"></small></label>
+      </div>
+      <button class="primary-btn" type="submit">Save Profile</button>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

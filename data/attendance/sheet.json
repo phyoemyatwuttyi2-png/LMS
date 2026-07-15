@@ -1,0 +1,31 @@
+[
+  {
+    "id": "r_1782720387677_1",
+    "Emp No.": "",
+    "AC-No.": "",
+    "No.": "",
+    "Name": "",
+    "Auto-Assign": "",
+    "Date": "",
+    "Timetable": "",
+    "On": "",
+    "Off": "",
+    "Clock In": "",
+    "Clock Out": "",
+    "Normal": "",
+    "Real time": "",
+    "Late": "",
+    "Early": "",
+    "Absent": "",
+    "OT Time": "",
+    "Work Time": "",
+    "Exception": "",
+    "Must C/In": "",
+    "Must C/Out": "",
+    "Department": "",
+    "NDays": "",
+    "WeekEnd": "",
+    "Holiday": "",
+    "ATT_Time": ""
+  }
+]

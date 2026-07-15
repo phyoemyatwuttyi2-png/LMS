@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Lead | Staff Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="dashboard-page page active">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="mini-logo">SM</div>
+        <div><strong>Staff Management System</strong><span>SM Portal</span></div>
+      </div>
+      <nav class="side-nav">
+        <a class="nav-item" href="dashboard.html">Dashboard</a>
+        <a class="nav-item" href="leave.html">Leave</a>
+        <a class="nav-item" href="reports.html">Reports</a>
+        <a class="nav-item" href="notifications.html">Notifications</a>
+        <a class="nav-item" href="profile.html">Profile</a>
+        <a class="nav-item" href="overtime.html">Overtime</a>
+        <a class="nav-item" href="attendance.html">Attendance</a>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle sidebar">Menu</button>
+        <div><h2>Team Lead Details</h2><p>Provide team lead contact details for your request.</p></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light mode">Mode</button>
+          <a class="ghost-btn" href="dashboard.html">Back</a>
+          <a class="ghost-btn" href="index.html">Logout</a>
+        </div>
+      </header>
+
+      <section class="content-panel active">
+        <div class="section-head"><div><p class="eyebrow">Pending Request</p><h3>Confirm Team Lead</h3></div></div>
+        <div class="submission-list" id="pendingRequestSummary"></div>
+        <form id="teamLeadForm" class="form-grid">
+          <label class="field"><span>Team Lead Name</span><input type="text" name="Team Lead Name" required placeholder="Enter team lead name"><small class="error"></small></label>
+          <label class="field"><span>Team Lead Email</span><input type="email" name="Team Lead Email" required placeholder="name@company.com"><small class="error"></small></label>
+          <button class="primary-btn" type="submit">Sent To Team Lead</button>
+        </form>
+      </section>
+    </main>
+  </section>
+  <script src="app.js"></script>
+  <script src="form-validator.js"></script>
+</body>
+</html>

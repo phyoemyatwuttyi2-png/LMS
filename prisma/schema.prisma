@@ -8,39 +8,51 @@ datasource db {
 }
 
 model User {
-  id               String              @id @default(cuid())
-  employeeId       String              @unique
-  username         String              @unique
-  email            String              @unique
-  phone            String?             @unique
-  passwordHash     String
-  name             String
-  address          String?
-  position         String?
-  departmentName   String?
-  employmentType   String?
-  basicSalary      Float?
-  role             String              @default("EMPLOYEE")
-  status           String              @default("ACTIVE")
-  isActive         Boolean             @default(true)
-  joinDate         DateTime?
-  childbirthCount  Int                 @default(0)
-  profilePhoto     String?
-  departmentId     String?
-  department       Department?         @relation("DepartmentStaff", fields: [departmentId], references: [id])
-  headedDepartment Department?         @relation("DepartmentHead")
-  leaveRequests    LeaveRequest[] @relation("UserLeaveRequests")
-  managedLeaveRequests LeaveRequest[] @relation("ManagerLeaveRequests")
-  managedRestrictedDates RestrictedDate[] @relation("RestrictedDateManager")
-  leaveBalances    LeaveBalance[]
-  notifications    Notification[]
-  auditLogs        AuditLog[]          @relation("AuditActor")
-  hrPermissions    HrAdminPermission?
-  reportSubmissions ReportSubmission[]
-  managedReports    ReportSubmission[] @relation("ManagedReports")
-  salaryRecords     SalaryRecord[]
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
+  id                     String               @id @default(cuid())
+  employeeId             String               @unique
+  username               String               @unique
+  email                  String               @unique
+  phone                  String?              @unique
+  passwordHash           String
+  name                   String
+  address                String?
+  position               String?
+  departmentName         String?
+  employmentType         String?
+  basicSalary            Float?
+  role                   String               @default("EMPLOYEE")
+  status                 String               @default("ACTIVE")
+  isActive               Boolean              @default(true)
+  joinDate               DateTime?
+  mustChangePassword     Boolean              @default(false)
+  childbirthCount        Int                  @default(0)
+  profilePhoto           String?
+  departmentId           String?
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+  auditLogs              AuditLog[]           @relation("AuditActor")
+  blacklist              Blacklist?
+  headedDepartment       Department?          @relation("DepartmentHead")
+  hrPermissions          HrAdminPermission?
+  leaveBalances          LeaveBalance[]
+  managedLeaveRequests   LeaveRequest[]       @relation("ManagerLeaveRequests")
+  leaveRequests          LeaveRequest[]       @relation("UserLeaveRequests")
+  notifications          Notification[]
+  managedOvertimes       OvertimeSchedule[]   @relation("OvertimeManager")
+  overtimeSchedules      OvertimeSchedule[]   @relation("OvertimeUser")
+  managedReports         ReportSubmission[]   @relation("ManagedReports")
+  reportSubmissions      ReportSubmission[]
+  superAdminResignations ResignationRequest[] @relation("ResignationSuperAdmin")
+  hrResignations         ResignationRequest[] @relation("ResignationHR")
+  managedResignations    ResignationRequest[] @relation("ResignationManager")
+  resignationRequests    ResignationRequest[]
+  managedRestrictedDates RestrictedDate[]     @relation("RestrictedDateManager")
+  salaryRecords          SalaryRecord[]
+  fingerprintImports     FingerprintAttendanceImport[]
+  createdTasks           Task[]
+  assignedTasks          TaskAssignee[]
+  taskHistories          TaskHistory[]
+  department             Department?          @relation("DepartmentStaff", fields: [departmentId], references: [id])
 }
 
 model Department {
@@ -50,30 +62,30 @@ model Department {
   description String?
   status      String   @default("ACTIVE")
   headId      String?  @unique
-  head        User?    @relation("DepartmentHead", fields: [headId], references: [id])
-  staff       User[]   @relation("DepartmentStaff")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  head        User?    @relation("DepartmentHead", fields: [headId], references: [id])
+  staff       User[]   @relation("DepartmentStaff")
 }
 
 model EmployeeRecord {
-  id             String   @id @default(cuid())
-  employeeId     String   @unique
-  name           String
-  email          String   @unique
-  phone          String?  @unique
-  address        String?
-  position       String?
-  departmentName String?
-  employmentType String?
-  basicSalary    Float?
-  role           String   @default("EMPLOYEE")
-  status         String   @default("ACTIVE")
-  isActive       Boolean  @default(true)
-  joinDate       DateTime?
-  childbirthCount Int     @default(0)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id              String    @id @default(cuid())
+  employeeId      String    @unique
+  name            String
+  email           String    @unique
+  phone           String?   @unique
+  address         String?
+  position        String?
+  departmentName  String?
+  employmentType  String?
+  basicSalary     Float?
+  role            String    @default("EMPLOYEE")
+  status          String    @default("ACTIVE")
+  isActive        Boolean   @default(true)
+  joinDate        DateTime?
+  childbirthCount Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 }
 
 model LeavePolicy {
@@ -86,76 +98,102 @@ model LeavePolicy {
   maxCarryForwardDays Float             @default(5)
   targetRoles         String?
   isActive            Boolean           @default(true)
-  leaveTypes          LeaveTypeConfig[]
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt
+  annualY1_3          Float?
+  annualY4            Float?
+  annualY5            Float?
+  annualY6            Float?
+  annualY7plus        Float?
+  leaveTypes          LeaveTypeConfig[]
 }
 
 model LeaveTypeConfig {
-  id               String      @id @default(cuid())
-  policyId         String
-  policy           LeavePolicy @relation(fields: [policyId], references: [id], onDelete: Cascade)
-  code             String
-  displayName      String
-  maxDaysPerYear   Float
-  requiresDocument Boolean     @default(false)
-  createdAt        DateTime    @default(now())
-  updatedAt        DateTime    @updatedAt
+  id                 String      @id @default(cuid())
+  policyId           String
+  code               String
+  displayName        String
+  mustChangePassword Boolean     @default(false)
+  maxDaysPerYear     Float
+  requiresDocument   Boolean     @default(false)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  policy             LeavePolicy @relation(fields: [policyId], references: [id], onDelete: Cascade)
 
   @@unique([policyId, code])
 }
 
 model LeaveRequest {
-  id              String   @id @default(cuid())
-  userId          String
-  user            User     @relation("UserLeaveRequests", fields: [userId], references: [id])
-  managerId       String?
-  manager         User?    @relation("ManagerLeaveRequests", fields: [managerId], references: [id])
-  leaveType       String
-  startDate       DateTime
-  endDate         DateTime
-  totalDays       Float    @default(0)
-  isHalfDay       Boolean  @default(false)
-  medicalDocument String?
-  status          String   @default("PENDING")
-  reason          String?
-  rejectionReason String?
+  id               String    @id @default(cuid())
+  userId           String
+  managerId        String?
+  leaveType        String
+  startDate        DateTime
+  endDate          DateTime
+  totalDays        Float     @default(0)
+  isHalfDay        Boolean   @default(false)
+  medicalDocument  String?
+  status           String    @default("PENDING")
+  reason           String?
+  rejectionReason  String?
   rejectionRemarks String?
-  isUnpaid        Boolean  @default(false)
+  isUnpaid         Boolean   @default(false)
   childbirthNumber Int?
-  managerNotes    String?
-  reviewedBy      String?
-  reviewedAt      DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  managerNotes     String?
+  reviewedBy       String?
+  reviewedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  manager          User?     @relation("ManagerLeaveRequests", fields: [managerId], references: [id])
+  user             User      @relation("UserLeaveRequests", fields: [userId], references: [id])
 }
 
 model LeaveBalance {
   id             String @id @default(cuid())
   userId         String
-  user           User   @relation(fields: [userId], references: [id])
   leaveType      String
   allocatedDays  Float  @default(0)
   usedDays       Float  @default(0)
   remainingDays  Float  @default(0)
   carriedForward Float  @default(0)
+  user           User   @relation(fields: [userId], references: [id])
 
   @@unique([userId, leaveType])
 }
 
 model ReportSubmission {
-  id          String   @id @default(cuid())
-  userId      String
-  user        User     @relation(fields: [userId], references: [id])
-  managerId   String
-  manager     User     @relation("ManagedReports", fields: [managerId], references: [id])
-  title       String
-  description String?
-  reportType  String   @default("GENERAL")
-  filePath    String
-  status      String   @default("SUBMITTED")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                     String    @id @default(cuid())
+  userId                 String
+  managerId              String
+  title                  String
+  description            String?
+  reportType             String    @default("GENERAL")
+  reportingPeriodStart   DateTime?
+  reportingPeriodEnd     DateTime?
+  reportingPeriodLabel   String?
+  departmentName         String?
+  teamName               String?
+  workCompleted          String?
+  teamPerformanceSummary String?
+  tasksAccomplished      String?
+  ongoingTasks           String?
+  challenges             String?
+  solutionsImplemented   String?
+  upcomingPlans          String?
+  additionalNotes        String?
+  filePath               String
+  status                 String    @default("DRAFT")
+  taskId                 String?
+  progressPercentage     Int?
+  submissionDate         DateTime?
+  reviewerId             String?
+  reviewNotes            String?
+  reviewedAt             DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  task                   Task?     @relation(fields: [taskId], references: [id])
+  manager                User      @relation("ManagedReports", fields: [managerId], references: [id])
+  user                   User      @relation(fields: [userId], references: [id])
 }
 
 model CompanyHoliday {
@@ -168,35 +206,35 @@ model CompanyHoliday {
 model Notification {
   id        String   @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
   title     String
   message   String
   isRead    Boolean  @default(false)
   link      String?
   createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model AuditLog {
   id         String   @id @default(cuid())
   actorId    String?
-  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
   action     String
   entityType String
   entityId   String?
   details    String?
   ipAddress  String?
   createdAt  DateTime @default(now())
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
 }
 
 model HrAdminPermission {
   id                   String  @id @default(cuid())
   userId               String  @unique
-  user                 User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   canApproveLeave      Boolean @default(true)
   canManageEmployees   Boolean @default(true)
   canViewReports       Boolean @default(true)
   canManagePolicies    Boolean @default(false)
   canManageDepartments Boolean @default(false)
+  user                 User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model RestrictedDate {
@@ -206,12 +244,44 @@ model RestrictedDate {
   description String?
   teamName    String?
   managerId   String?
-  priority    Int?    @default(0)
-  manager     User?   @relation("RestrictedDateManager", fields: [managerId], references: [id])
+  priority    Int?     @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  manager     User?    @relation("RestrictedDateManager", fields: [managerId], references: [id])
 }
 
+model FingerprintAttendanceImport {
+  id             String                        @id @default(cuid())
+  filename       String
+  uploaderId     String
+  uploadedAt     DateTime                      @default(now())
+  rowCount       Int                           @default(0)
+  successCount   Int                           @default(0)
+  duplicateCount Int                           @default(0)
+  errorCount     Int                           @default(0)
+  uploader       User                          @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+  records        FingerprintAttendanceRecord[]
+}
+
+model FingerprintAttendanceRecord {
+  id           String                       @id @default(cuid())
+  importId     String
+  employeeId   String
+  employeeName String
+  date         DateTime
+  checkInTime  String?
+  checkOutTime String?
+  arrivalMinutesLate Int?
+  departureMinutesEarly Int?
+  deductionAmount Int?    @default(0)
+  isHalfDay     Boolean?  @default(false)
+  status       String
+  createdAt    DateTime                     @default(now())
+  updatedAt    DateTime                     @updatedAt
+  import       FingerprintAttendanceImport  @relation(fields: [importId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+}
 
 model AppSetting {
   id        String   @id @default(cuid())
@@ -222,15 +292,134 @@ model AppSetting {
 }
 
 model SalaryRecord {
+  id            String   @id @default(cuid())
+  userId        String
+  basicSalary   Float
+  unleaveDays   Float
+  dailySalary   Float
+  bonus         Float    @default(0)
+  overtimeBonus Float    @default(0)
+  incomeTax     Float    @default(0)
+  totalSalary   Float
+  note          String?
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id])
+}
+
+model OvertimeSchedule {
+  id                          String   @id @default(cuid())
+  userId                      String
+  managerId                   String
+  startDateTime               DateTime
+  endDateTime                 DateTime
+  totalHours                  Float
+  approvedWeekdayOvertimeHours Float?  @default(0)
+  approvedSaturdayOvertimeHours Float? @default(0)
+  approvedSundayOvertimeHours  Float?  @default(0)
+  approvedHolidayOvertimeHours Float?  @default(0)
+  projectTitle                String?
+  status                      String   @default("SCHEDULED")
+  rejectionReason             String?
+  replacementCreditGranted    Boolean  @default(false)
+  replacementCreditGrantedAt  DateTime?
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+  manager                     User     @relation("OvertimeManager", fields: [managerId], references: [id])
+  user                        User     @relation("OvertimeUser", fields: [userId], references: [id])
+}
+
+
+
+model ResignationRequest {
+  id              String    @id @default(cuid())
+  userId          String
+  managerId       String?
+  hrId            String?
+  superAdminId    String?
+  resignationDate DateTime
+  reason          String
+  comments        String?
+  attachmentPath  String?
+  status          String    @default("PENDING_MANAGER")
+  reviewerId      String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  superAdmin      User?     @relation("ResignationSuperAdmin", fields: [superAdminId], references: [id])
+  hr              User?     @relation("ResignationHR", fields: [hrId], references: [id])
+  manager         User?     @relation("ResignationManager", fields: [managerId], references: [id])
+  user            User      @relation(fields: [userId], references: [id])
+}
+
+model Task {
+  id              String             @id @default(cuid())
+  title           String
+  description     String?
+  priority        Int                @default(3)
+  progress        Int                @default(0)
+  status          String             @default("OPEN")
+  startDate       DateTime?
+  dueDate         DateTime?
+  isExtended      Boolean            @default(false)
+  extensionReason String?
+  createdById     String
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  reports         ReportSubmission[]
+  createdBy       User               @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  assignees       TaskAssignee[]
+  attachments     TaskAttachment[]
+  history         TaskHistory[]
+}
+
+model TaskAssignee {
+  id         String   @id @default(cuid())
+  taskId     String
+  userId     String
+  assignedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model TaskAttachment {
+  id        String   @id @default(cuid())
+  taskId    String
+  filePath  String
+  fileName  String?
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model TaskHistory {
+  id        String   @id @default(cuid())
+  taskId    String
+  action    String
+  details   String?
+  actorId   String?
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id])
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model Blacklist {
   id           String   @id @default(cuid())
-  userId       String
-  user         User     @relation(fields: [userId], references: [id])
-  basicSalary  Float
-  unleaveDays  Float
-  dailySalary  Float
-  bonus        Float     @default(0)
-  totalSalary  Float
-  note         String?
+  userId       String   @unique
+  reason       String
+  attachmentPath String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmailLog {
+  id           String   @id @default(cuid())
+  to           String
+  subject      String
+  status       String   // SENT or FAILED
+  errorMessage String?
+  attempts     Int
   createdAt    DateTime @default(now())
 }
+
+
 

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtime Request Submitted</title>
+  <style>
+    body {font-family: 'Inter', Arial, sans-serif; background: #f9fafb; color: #333; margin: 0; padding: 20px;}
+    .container {max-width: 600px; margin: auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);}
+    h2 {color: #2c3e50; margin-top: 0;}
+    p {line-height: 1.6;}
+    .footer {margin-top: 30px; font-size: 0.85em; color: #777;}
+    .badge {display:inline-block;background:#e67e22;color:#fff;padding:4px 8px;border-radius:4px;font-size:0.9em;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Overtime Request Submitted</h2>
+    <p>Dear Manager,</p>
+    <p>Employee <strong>{{staffName}}</strong> (<a href="mailto:{{staffEmail}}">{{staffEmail}}</a>) has submitted an overtime request.</p>
+    <p>Request ID: <span class="badge">{{requestId}}</span></p>
+    <p>Please review the request in the LMS portal.</p>
+    <p class="footer">This is an automated notification.</p>
+  </div>
+</body>
+</html>

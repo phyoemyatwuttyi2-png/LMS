@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave | Staff Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="dashboard-page page active">
+    <aside class="sidebar"><div class="sidebar-brand"><div class="mini-logo">SM</div><div><strong>Staff Management System</strong><span>SM Portal</span></div></div><nav class="side-nav"><a class="nav-item" href="dashboard.html">Dashboard</a><a class="nav-item" href="leave.html">Leave</a><a class="nav-item" href="reports.html">Reports</a><a class="nav-item" href="notifications.html">Notifications <span class="badge" data-notification-count>0</span></a><a class="nav-item" href="profile.html">Profile</a><a class="nav-item" href="overtime.html">Overtime</a><a class="nav-item" href="attendance.html">Attendance</a></nav></aside>
+    <main class="dashboard-main">
+      <header class="topbar"><button class="icon-btn menu-toggle" id="menuToggle">Menu</button><div><h2>Leave Page</h2><p>Staff workspace</p></div><div class="top-actions"><button class="icon-btn" id="themeToggle">Mode</button><a class="ghost-btn" href="dashboard.html">Back</a><a class="ghost-btn" href="index.html">Logout</a></div></header>
+      <section class="content-panel active">
+        <div class="section-head"><h3>Leave Management</h3></div>
+        <div class="feature-grid">
+          <article>View Leave Balance<strong>15 days</strong></article>
+          <article>Leave History<strong>9 records</strong></article>
+          <article>Leave Approval Status<strong>2 pending</strong></article>
+          <article>Annual Leave<strong>8 days</strong></article>
+          <article>Casual Leave<strong>4 days</strong></article>
+          <article>Medical Leave<strong>2 days</strong></article>
+          <article>Emergency Leave<strong>1 day</strong></article>
+        </div>
+        <div class="submission-list" id="leaveRequests">
+          <h4>Recent Leave Requests</h4>
+          <p class="muted">No new leave requests submitted yet.</p>
+        </div>
+        <button class="primary-btn small floating-apply-btn" data-modal-target="leaveModal" aria-label="Manager Action">Manager Action</button>
+      </section>
+    </main>
+  </section>
+  <div class="modal-backdrop" id="leaveModal" aria-hidden="true">
+    <!-- Manager Leave Form: used by managers to record decisions or actions on leave requests -->
+    <form id="managerLeaveForm" class="modal-card action-form" data-form-type="manager-leave" data-result-list="leaveRequests" data-empty-text="No new leave requests submitted yet." novalidate>
+      <div class="form-title-row"><h3>Manager — Leave Action</h3><button class="icon-btn modal-close" type="button" aria-label="Close">Close</button></div>
+        <div class="form-grid">
+        <label class="field"><span>Employee (name or ID)</span><input type="text" name="employee" required placeholder="Enter employee name or ID"><small class="error"></small></label>
+        <label class="field"><span>Leave Type</span><select name="leaveType" required><option value="">Select leave type</option><option value="ANNUAL">Annual Leave</option><option value="CASUAL">Casual Leave</option><option value="MEDICAL">Medical Leave</option><option value="EMERGENCY">Emergency Leave</option></select><small class="error"></small></label>
+        <label class="field"><span>Start Date</span><input type="date" id="managerLeaveStartDate" name="startDate" required><small class="error"></small></label>
+        <label class="field"><span>End Date</span><input type="date" id="managerLeaveEndDate" name="endDate" required><small class="error"></small></label>
+        <label class="field"><span>Decision</span>
+          <select name="decision" required>
+            <option value="">Select decision</option>
+            <option value="APPROVE">Approve</option>
+            <option value="REJECT">Reject</option>
+            <option value="REQUEST_INFO">Request Info</option>
+          </select>
+          <small class="error"></small>
+        </label>
+        <label class="field full-span"><span>Remarks</span><textarea name="remarks" rows="3" placeholder="Optional remarks or reason"></textarea><small class="error"></small></label>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" type="submit">Record Action</button>
+      </div>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

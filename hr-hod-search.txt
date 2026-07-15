@@ -1,0 +1,62 @@
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\LeaveCalculator.ts:167: // HR Admin should receive overtime; HR Head (HR_HOD) and Manager should not
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\LeaveCalculator.ts:168: const managerialRoles = ["MANAGER", "HR_HOD", "SUPER_ADMIN"];
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\middleware.ts:21: token?.role === "HR_HOD" ||
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\hr-admin\calendar.ts:225: where: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] }, isActive: true }
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\hr-admin\calendar.ts:236: : u.role === "HR_ADMIN" || u.role === "HR_HOD"
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\hr-admin\reports.ts:24: const targetRole = isHod ? "SUPER_ADMIN" : "HR_HOD";
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\hr-admin\reports.ts:26: if (!approver && targetRole === "HR_HOD") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\manager\unrequested.ts:150: const hrHods = shouldNotifyHr
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\manager\unrequested.ts:155: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\manager\unrequested.ts:165: ? hrHods.length
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\manager\unrequested.ts:166: ? hrHods
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\staff\requestOvertime.ts:35: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:19: where: { role: { in: ["HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:47: OR: [{ entityType: "HR_ADMIN" }, { entityType: "HR_HOD" }],
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:179: entityType: role === "HR_HOD" ? "HR_HOD" : "HR_ADMIN",
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:320: entityType: newRole === "HR_HOD" ? "HR_HOD" : "HR_ADMIN",
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:346: entityType: target?.role === "HR_HOD" ? "HR_HOD" : "HR_ADMIN",
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:358: const deletedRole = target?.role === "HR_HOD" ? "HR_HOD" : "HR_ADMIN";
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\hrAdmins.ts:384: entityType: target2?.role === "HR_HOD" ? "HR_HOD" : "HR_ADMIN",
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\actions\superAdmin\reports.ts:134: where: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\overtime\request\route.ts:33: const targetRole = isHod ? "SUPER_ADMIN" : "HR_HOD";
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\resignations\review\route.ts:33: if (resign.user?.role === 'HR_HOD' && session.user.role !== 'SUPER_ADMIN') {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\salary\preview\route.ts:33: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\salary\preview\route.ts:67: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\salary\send-all\route.ts:46: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\hr-admin\salary\send-all\route.ts:80: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\leave\available-types\route.ts:36: const hrRoles = ["HR_ADMIN", "HR_HOD", "SUPER_ADMIN"];
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\leave\decision\route.ts:26: if (request.user?.role === "HR_HOD" && session.user.role !== "SUPER_ADMIN") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\leave\submit\route.ts:153: if (user.role === "HR_HOD" || user.role === "MANAGER") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\leave\submit\route.ts:210: const isHrUser = user.role === "HR_ADMIN" || user.role === "HR_HOD";
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\leave\submit\route.ts:453: : r.role === "HR_ADMIN" || r.role === "HR_HOD"
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\manager\leave\submit\route.ts:282: if ((session.user as any).role === 'HR_HOD') {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\overtime\request\route.ts:38: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\resignations\submit\route.ts:82: if (targetUser.role === 'HR_HOD' || targetUser.role === 'MANAGER') {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\resignations\submit\route.ts:102: const isHrManager = managerPosition === 'hr manager' || manager?.role === 'HR_ADMIN' || manager?.role === 'HR_HOD';
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\super-admin\manager\leave\decision\route.ts:23: const approvableRequesterRoles = ["MANAGER", "HR_HOD"];
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\super-admin\manager\leave\list\route.ts:23: { user: { role: { in: ["MANAGER", "HR_HOD"] } } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\super-admin\manager\overtime\list\route.ts:19: const where: any = { AND: [{ managerId: { not: "" } as any }, { user: { role: { in: ['MANAGER', 'HR_HOD'] } } }] };
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\super-admin\manager\reports\list\route.ts:19: const where: any = { AND: [{ user: { role: { in: ['MANAGER', 'HR_HOD'] } } }] };
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\super-admin\resignations\list\route.ts:20: role: { in: ['MANAGER', 'HR_HOD'] },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\tasks\create\route.ts:67: where: { role: { in: ['HR_ADMIN', 'HR_HOD'] }, isActive: true },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\tasks\[id]\extension\request\route.ts:46: where: { role: { in: ['HR_ADMIN', 'HR_HOD'] }, isActive: true },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\api\tasks\[id]\update\route.ts:55: where: { role: { in: ['HR_ADMIN', 'HR_HOD'] }, isActive: true },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\hr-admin\dashboard\page.tsx:23: // If the user is explicitly an HR Head (HR_HOD), send them to the HOD dashboard
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\hr-admin\dashboard\page.tsx:24: if (session.user.role === "HR_HOD") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\hr-admin\overtime\page.tsx:42: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\app\super-admin\employees\page.tsx:13: where: { role: { in: ["EMPLOYEE", "MANAGER", "HR_ADMIN", "HR_HOD"] } },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\components\hr-admin\ResignFormController.tsx:21: const allowed = !role || ['EMPLOYEE', 'MANAGER', 'HR_ADMIN', 'HR_HOD', 'SUPER_ADMIN'].includes(role) || normalizedPosition === 'hr manager';
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\components\hr-admin\salary-calculator.tsx:79: const managerialRoles = ["MANAGER", "HR_HOD", "SUPER_ADMIN"];
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\components\hr-admin\salary-panel.tsx:13: { value: "HR_HOD", label: "HR Head" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\components\leave\UniversalLeaveForm.tsx:242: const reviewLink = `${window.location.origin}${submitEmailInfo.role === "HR_ADMIN" ? "/hr-admin/leave-requests" : submitEmailInfo.role === "HR_HOD" || submitEmailInfo.role === "MANAGER" ? "/super-admin/manager/leave-approvals" : "/manager/approvals"}`;
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\components\super-admin\hr-admins-manager.tsx:255: <option value="HR_HOD">HR_HOD</option>
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\auth-redirect.ts:29: if (role === "HR_HOD" || position === "hr hod" || position === "hr head") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\leaveEmailHelpers.ts:44: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\leaveEmailHelpers.ts:59: if (normalizedRole === "HR_HOD" || normalizedRole === "HR_ADMIN" || normalizedRole === "MANAGER") {
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\leaveEmailHelpers.ts:74: { role: "HR_HOD" },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\leaveEmailHelpers.ts:84: where: { isActive: true, OR: [{ role: "HR_ADMIN" }, { role: "HR_HOD" }, { position: { contains: "hr" } }] },
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\leaveEmailHelpers.ts:100: if (role === "HR_HOD" || role === "MANAGER") return "Super Admin";
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\session.ts:31: session.user.role === "HR_HOD"
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\session.ts:36: // Super admins and explicit HR_HOD role should be treated as having HOD privileges
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\session.ts:37: if (session?.user && (session.user.role === "SUPER_ADMIN" || session.user.role === "HR_HOD")) return true;
+C:\Users\User\Desktop\Skylark - Copy\LMS-Final\LMS-Final\LMS-Skylark-1\LMS-Skylark-1\src\lib\session.ts:59: if (isSeededHod && user.role === "HR_HOD") {

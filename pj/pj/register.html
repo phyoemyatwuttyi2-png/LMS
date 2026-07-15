@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Staff Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="auth-page page active">
+      <div class="auth-visual registration-visual">
+        <div class="brand-mark"><span>SM</span></div>
+        <h1>Create your staff profile</h1>
+        <p>Join the company workspace and keep your employment details ready for daily operations.</p>
+        <div class="role-strip">
+          <span>Admin</span>
+          <span>Manager</span>
+          <span>Staff</span>
+        </div>
+      </div>
+
+      <form class="auth-card register-card" id="registerForm" novalidate>
+        <div class="form-title-row">
+          <div>
+            <h2>Registration</h2>
+            <p class="muted">All fields are required.</p>
+          </div>
+          <a class="ghost-btn" href="index.html">Back</a>
+          <a class="ghost-btn" href="index.html">Back to Login</a>
+        </div>
+
+        <fieldset>
+          <legend>Personal Information</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" name="fullName" placeholder="Alex Morgan" required>
+              <small class="error"></small>
+            </label>
+            <label class="field">
+              <span>Phone Number</span>
+              <input type="tel" name="phone" placeholder="+1 555 012 3456" required>
+              <small class="error"></small>
+            </label>
+            <label class="field">
+              <span>Email Address</span>
+              <input type="email" name="email" placeholder="alex@company.com" required>
+              <small class="error"></small>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="Minimum 6 characters" required minlength="6">
+              <small class="error"></small>
+            </label>
+            <label class="field">
+              <span>Confirm Password</span>
+              <input type="password" name="confirmPassword" placeholder="Repeat password" required minlength="6">
+              <small class="error"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Employment Information</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Department Name</span>
+              <input type="text" name="department" placeholder="Human Resources" required>
+              <small class="error"></small>
+            </label>
+            <label class="field">
+              <span>Position Title</span>
+              <input type="text" name="position" placeholder="HR Executive" required>
+              <small class="error"></small>
+            </label>
+            <label class="field full-span">
+              <span>Position Details / Job Description</span>
+              <textarea name="description" rows="4" placeholder="Briefly describe job responsibilities" required></textarea>
+              <small class="error"></small>
+            </label>
+          </div>
+        </fieldset>
+
+        <button class="primary-btn" type="submit">Register</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="form-validator.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "month": "2026-05",
+  "generatedAt": "2026-06-26T05:40:09.197Z",
+  "sourceRows": 1,
+  "employeeSummaries": [
+    {
+      "employeeId": "r_1782272027805_1",
+      "name": "",
+      "department": "",
+      "month": "2026-05",
+      "daysRecorded": 1,
+      "presentDays": 1,
+      "absentDays": 0,
+      "lateCount": 1,
+      "totalLateMinutes": 30,
+      "totalOtHours": 0,
+      "totalWorkHours": 0,
+      "holidayDays": 0,
+      "weekendDays": 0
+    }
+  ],
+  "totals": {
+    "employees": 1,
+    "records": 1,
+    "totalWorkHours": 0,
+    "totalOtHours": 0,
+    "totalAbsentDays": 0,
+    "totalLateMinutes": 30
+  }
+}
