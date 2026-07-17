@@ -474,7 +474,7 @@ export default function SalaryCalculator({
       ? weekdayOvertime.replacementLeaveHours + saturdayOvertime.replacementLeaveHours + sundayOvertime.replacementLeaveHours + publicHolidayOvertime.replacementLeaveHours
       : 0;
 
-    const ssbDeduction = Math.max(0, row.basicSalary * 0.05);
+    const ssbDeduction = Math.max(0, row.basicSalary * 0.02);
     const monthlyAnnualEntitlement = Math.max(0, employee.monthlyAnnualEntitlement ?? 0);
     const monthlyCasualEntitlement = Math.max(0, employee.monthlyCasualEntitlement ?? 0);
     const balanceAnnual = employee.leaveBalances
